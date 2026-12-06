@@ -1,0 +1,81 @@
+﻿i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-crm-016", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node crm-dev/pruebas-flujo-008.cjs
+═══ 0 · PREPARACIÓN DE ROLES ═══
+  OK   · ficha de rol admin sembrada  →  HTTP 200
+      [traza commit 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L154","status":"PERMISSION_DENIED"}}
+  OK   · un usuario NO puede crearse su propia ficha de rol  →  HTTP 403
+  OK   · ficha de rol ventas sembrada  →  HTTP 200
+      [traza commit 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L154","status":"PERMISSION_DENIED"}}
+  OK   · ficha de rol comercial sembrada  →  HTTP 200
+      [traza commit 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L154","status":"PERMISSION_DENIED"}}
+
+═══ 1 · ENTRADA DEL PROSPECTO ═══
+  OK   · prospecto + marcador de dedup en la misma transacción  →  HTTP 200 {
+  "writeResults": [{
+    "updateTime": "2026-11-14T05:11:21.803716Z"
+  }, {
+    "updateTime": "2026-11-14T05:11:21.803
+  OK   · el prospecto nace en estado 'nuevo'
+  OK   · conserva el origen 'formulario-web'  →  formulario-web
+      [traza commit 403] {"error":{"code":403,"message":"\nevaluation error at L188:24 for 'create' @ L188, evaluation error at L241:24 for 'update' @ L241, evaluation error at L167:24 for 'create' @ L167, false for 'update' @ L179, false for 'update' @ L179","stat
+  OK   · el MISMO teléfono no puede entrar dos veces  →  HTTP 403
+      [traza commit 403] {"error":{"code":403,"message":"\nevaluation error at L188:24 for 'create' @ L188, evaluation error at L241:24 for 'update' @ L241, Null value error. for 'create' @ L188","status":"PERMISSION_DENIED"}}
+  OK   · un prospecto sin su marcador de dedup se rechaza  →  HTTP 403
+
+═══ 2 · COTIZACIÓN ═══
+  OK   · cotización Básica por 49.900 se acepta  →  HTTP 200
+      [traza commit 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L367, evaluation error at L382:24 for 'update' @ L382, false for 'create' @ L367","status":"PERMISSION_DENIED"}}
+  OK   · cotización con monto 0 se RECHAZA en el servidor  →  HTTP 403
+      [traza commit 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L367, evaluation error at L382:24 for 'update' @ L382, false for 'create' @ L367","status":"PERMISSION_DENIED"}}
+  OK   · cotización sin monto se RECHAZA (no hay total vacío)  →  HTTP 403
+      [traza commit 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L367, evaluation error at L382:24 for 'update' @ L382, false for 'create' @ L367","status":"PERMISSION_DENIED"}}
+  OK   · un monto que no es de tarifa se RECHAZA  →  HTTP 403
+      [traza commit 403] {"error":{"code":403,"message":"\nevaluation error at L367:24 for 'create' @ L367, evaluation error at L382:24 for 'update' @ L382, false for 'create' @ L367","status":"PERMISSION_DENIED"}}
+  NOTA   · comercial cotiza sobre un prospecto NO asignado  →  DENEGADO (HTTP 403)
+  OK   · la cotización guarda 49.900, no cero  →  49900
+
+═══ 3 · SEGUIMIENTO ═══
+  OK   · se puede añadir una nota de seguimiento  →  HTTP 200
+      [traza commit 403] {"error":{"code":403,"message":"\nevaluation error at L334:24 for 'create' @ L334, false for 'update' @ L358, false for 'update' @ L358","status":"PERMISSION_DENIED"}}
+  OK   · una nota NO se puede reescribir  →  HTTP 403
+  OK   · seguimiento: nuevo → contactado  →  HTTP 200
+  OK   · seguimiento: contactado → cotizado  →  HTTP 200
+      [traza commit 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L188, false for 'update' @ L241","status":"PERMISSION_DENIED"}}
+  OK   · un estado inventado se RECHAZA  →  HTTP 403
+  NOTA   · salto directo nuevo → ganado (sin cotizar)  →  PERMITIDO (HTTP 200): las reglas no imponen la secuencia
+
+═══ 4 · CIERRE ═══
+  OK   · la cotización pasa a 'aceptada'  →  HTTP 200
+      [traza commit 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L367, evaluation error at L382:24 for 'update' @ L382, false for 'update' @ L382","status":"PERMISSION_DENIED"}}
+  OK   · el monto de una cotización ya enviada NO se puede cambiar  →  HTTP 403
+      [traza commit 403] {"error":{"code":403,"message":"\nevaluation error at L397:24 for 'create' @ L397, false for 'create' @ L397","status":"PERMISSION_DENIED"}}
+  NOTA   · un comercial registra la venta  →  DENEGADO (HTTP 403): cierre reservado a admin/ventas
+      [traza commit 403] {"error":{"code":403,"message":"\nevaluation error at L397:24 for 'create' @ L397, false for 'create' @ L397","status":"PERMISSION_DENIED"}}
+  OK   · una venta con importe distinto al de la cotización se RECHAZA  →  HTTP 403
+  OK   · el cierre se registra por 49.900  →  HTTP 200 { "writeResults": [{ "updateTime": "2026-11-14T05:11:24.166489Z" }], "commitTime": "2026-11-14T05:11:24.166489Z" } 
+      [traza commit 409] {"error":{"code":409,"message":"entity already exists: EntityRef[partitionRef=dev~demo-crm-016#default, path=\/crm_sales\/f623f050-81cb-4787-aea9-359d07ce7f48]","status":"ALREADY_EXISTS"}}
+  OK   · no se puede registrar DOS veces la misma venta  →  HTTP 409
+  OK   · cierre: cotizado → ganado  →  HTTP 200
+  OK   · nadie borra un prospecto desde el navegador  →  HTTP 403
+
+═══ 5 · LO QUE QUEDÓ EN LA BASE ═══
+  OK   · el prospecto terminó en 'ganado'  →  ganado
+  OK   · la venta existe, con el importe de la cotización  →  49900
+
+RESULTADO FLUJO-008: PASS 28 · FALLA 0
+HALLAZGOS (3):
+  - comercial cotiza sobre un prospecto NO asignado: DENEGADO (HTTP 403)
+  - salto directo nuevo → ganado (sin cotizar): PERMITIDO (HTTP 200): las reglas no imponen la secuencia
+  - un comercial registra la venta: DENEGADO (HTTP 403): cierre reservado a admin/ventas
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+

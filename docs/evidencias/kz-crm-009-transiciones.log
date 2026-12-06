@@ -1,0 +1,59 @@
+﻿i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-crm-016", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node crm-dev/pruebas-transiciones-009.cjs
+═══ 1 · TRANSICIONES AUTORIZADAS (deben pasar) ═══
+  OK   · nuevo → contactado
+  OK   · contactado → cotizado
+  OK   · cotizado → ganado
+  OK   · nuevo → perdido
+  OK   · editar sin cambiar el estado sigue permitido
+
+═══ 2 · TRANSICIONES PROHIBIDAS (deben rechazarse) ═══
+      [traza 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L201, evaluation error at L254:24 for 'update' @ L254, false for 'update' @ L254","status":"PERMISSION_DE
+  OK   · nuevo → ganado se RECHAZA  →  HTTP 403
+      [traza 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L201, evaluation error at L254:24 for 'update' @ L254, false for 'update' @ L254","status":"PERMISSION_DE
+  OK   · nuevo → cotizado se RECHAZA  →  HTTP 403
+      [traza 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L201, evaluation error at L254:24 for 'update' @ L254, false for 'update' @ L254","status":"PERMISSION_DE
+  OK   · contactado → ganado se RECHAZA  →  HTTP 403
+      [traza 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L201, evaluation error at L254:24 for 'update' @ L254, false for 'update' @ L254","status":"PERMISSION_DE
+  OK   · cotizado → contactado se RECHAZA  →  HTTP 403
+      [traza 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L201, evaluation error at L254:24 for 'update' @ L254, false for 'update' @ L254","status":"PERMISSION_DE
+  OK   · ganado → perdido se RECHAZA  →  HTTP 403
+      [traza 403] {"error":{"code":403,"message":"\nevaluation error at L201:24 for 'create' @ L201, evaluation error at L254:24 for 'update' @ L254, false for 'update' @ L254","
+  OK   · ganado → nuevo se RECHAZA  →  HTTP 403
+      [traza 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L201, evaluation error at L254:24 for 'update' @ L254, false for 'update' @ L254","status":"PERMISSION_DE
+  OK   · perdido → contactado se RECHAZA  →  HTTP 403
+
+═══ 3 · REGRESIÓN: CRM-007/008 sigue intacto ═══
+  OK   · cotización de 49.900 se acepta
+      [traza 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L381","status":"PERMISSION_DENIED"}}
+  OK   · cotización con monto 0 se RECHAZA
+      [traza 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L381","status":"PERMISSION_DENIED"}}
+  OK   · cotización fuera de tarifa se RECHAZA
+  OK   · la cotización pasa a aceptada
+      [traza 403] {"error":{"code":403,"message":"\nfalse for 'create' @ L381, evaluation error at L396:24 for 'update' @ L396, false for 'update' @ L396","status":"PERMISSION_DE
+  OK   · el monto no se puede cambiar tras enviar
+      [traza 403] {"error":{"code":403,"message":"\nevaluation error at L201:24 for 'create' @ L201, evaluation error at L167:24 for 'create' @ L167, false for 'create' @ L201","
+  OK   · el MISMO teléfono no entra dos veces
+      [traza 403] {"error":{"code":403,"message":"\nevaluation error at L411:24 for 'create' @ L411, false for 'create' @ L411","status":"PERMISSION_DENIED"}}
+  OK   · el rol comercial NO registra ventas
+  OK   · admin registra el cierre por 49.900
+      [traza 409] {"error":{"code":409,"message":"entity already exists: EntityRef[partitionRef=dev~demo-crm-016#default, path=\/crm_sales\/78d1c0fd-e628-43ed-a406-87565e6130af]"
+  OK   · la venta no se duplica  →  HTTP 409
+  OK   · una nota de seguimiento se puede añadir
+      [traza 403] {"error":{"code":403,"message":"\nevaluation error at L348:24 for 'create' @ L348, false for 'update' @ L372, false for 'update' @ L372","status":"PERMISSION_DE
+  OK   · una nota no se puede reescribir
+  OK   · nadie borra un prospecto desde el navegador
+
+RESULTADO TRANSICIONES-009: PASS 24 · FALLA 0
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+

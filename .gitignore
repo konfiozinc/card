@@ -101,3 +101,7 @@ test-results/
 # KZ: caché local de wrangler (nunca se versiona)
 .wrangler/
 
+
+# KZ-AGENCIA-AUDIT-001 · dependencias de la raíz: regenerables, nunca se versionan.
+# (functions/, herramientas/ y herramientas/og-generator/ ya tenían su propia entrada.)
+/node_modules/

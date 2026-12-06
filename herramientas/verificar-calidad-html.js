@@ -15,10 +15,23 @@
        5. Atributo alt en todas las imágenes
        6. lang="es" en <html>
 
-     CONSOLA (por defecto; se salta con --sin-consola)
+     CONSOLA + DEGRADACIÓN (por defecto; se salta con --sin-consola)
        7. Cero errores de JavaScript al cargar la página: se sirve el sitio en
           local y se abre cada página con Chromium, escuchando `pageerror` y los
           errores de consola. Solo cuentan los que provienen del propio sitio.
+       8. Degradación funcional: la misma página se abre con JavaScript
+          DESACTIVADO y debe conservar su texto y al menos un canal de contacto.
+          Tres comprobaciones, explicadas en `revisarConsola`:
+            a) contenido fantasma (ocupa espacio, tiene texto y no se ve)
+            b) texto visible ≥ 70 % del que declara el propio HTML
+            c) conserva algún canal tel:/mailto:/WhatsApp si con JS tenía
+          Se MIDE siempre y se informa en la salida, pero solo BLOQUEA con
+          `--estricto-sin-js`: el 2-dic-2026, exigiéndolo en todas partes, el
+          propio sitio de la agencia pasaba a 38 de 67 páginas en rojo por deuda
+          anterior, y los ganchos pre-commit/pre-push habrían bloqueado todos los
+          commits del workspace. Se adopta proyecto a proyecto.
+          No se aplica a páginas `noindex`: un panel es una aplicación, no un
+          documento, y sin JavaScript no tiene sentido pedirle contenido.
 
    Uso:
      node herramientas/verificar-calidad-html.js                # todo (sitio card)
@@ -60,6 +73,15 @@ const EXCLUIR = [/node_modules/, /[\\/]\.git[\\/]/, /[\\/]crm-dev[\\/]/, /[\\/]d
 const JSON_SALIDA = process.argv.includes('--json');
 const SIN_CONSOLA = process.argv.includes('--sin-consola');
 const MODO_CLIENTES = process.argv.includes('--clientes');
+/* El control 8 (degradación sin JavaScript) se MIDE siempre, pero solo BLOQUEA
+   cuando se pide con `--estricto-sin-js`. Motivo medido el 2-dic-2026: al
+   incorporarlo en modo bloqueante, el propio sitio de la agencia pasaba a 38 de
+   67 páginas en rojo por deuda anterior (revelados sin guarda), y con los ganchos
+   pre-commit/pre-push activos eso habría bloqueado todos los commits del
+   workspace por trabajo ajeno a la misión en curso. El control se adopta por
+   proyecto: se mide y se informa en todas partes, y se exige donde hay
+   autorización para corregirlo. */
+const DEGRADACION_ESTRICTA = process.argv.includes('--estricto-sin-js');
 const RAIZ_PUNTUAL = (() => {
   const i = process.argv.indexOf('--raiz');
   return i > -1 && process.argv[i + 1] ? path.resolve(process.argv[i + 1]) : null;
@@ -199,6 +221,108 @@ async function alcanzable(url, ms = 5000) {
   }
 }
 
+/* ── Medición de degradación, dentro de la página ──────────────────────
+   Se serializa como función y se ejecuta con page.evaluate. Devuelve el texto
+   legible, los «fantasmas» y los canales de contacto que hay en el DOM. */
+function MEDIDA_DEGRADACION() {
+  const opacidadEfectiva = (el) => {
+    let o = 1;
+    let n = el;
+    while (n && n !== document.documentElement) {
+      o *= parseFloat(getComputedStyle(n).opacity || '1');
+      n = n.parentElement;
+    }
+    return o;
+  };
+  const textoDe = (el) => (el.innerText || '').replace(/\s+/g, ' ').trim();
+
+  /* Fantasma: tiene texto, ocupa espacio y sin embargo no se ve. Se marca el
+     contenedor más externo (en orden de documento) y se saltan sus hijos para
+     no contar cinco veces el mismo bloque. */
+  const candidatos = [...document.querySelectorAll('h1,h2,h3,p,li,section,header,form,article,div,aside')]
+    .filter((el) => textoDe(el).length >= 40)
+    .filter((el) => {
+      const s = getComputedStyle(el);
+      if (s.display === 'none' || s.visibility === 'hidden') return false;
+      if (opacidadEfectiva(el) > 0.05) return false;
+      const b = el.getBoundingClientRect();
+      return b.width > 0 && b.height > 0;
+    });
+  const fantasmas = [];
+  for (const el of candidatos) {
+    if (fantasmas.some((marcado) => marcado.contains(el))) continue;
+    fantasmas.push(el);
+  }
+
+  const hrefs = [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href') || '');
+  return {
+    texto: textoDe(document.body).length,
+    fantasmas: fantasmas.slice(0, 6).map((el) => el.tagName.toLowerCase() +
+      (el.id ? '#' + el.id : '') +
+      (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : '')),
+    canales: hrefs.filter((h) => /^(tel:|mailto:)/i.test(h) || /wa\.me|api\.whatsapp\.com/i.test(h)).length,
+  };
+}
+
+/* Texto que el propio HTML declara: sin <head>, sin scripts, sin estilos y sin
+   comentarios. Es el listón contra el que se mide lo que el visitante lee sin JS. */
+function textoDeclaradoEnHtml(absoluto) {
+  try {
+    return fs.readFileSync(absoluto, 'utf8')
+      .replace(/<head[\s\S]*?<\/head>/gi, ' ')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<noscript[^>]*>|<\/noscript>/gi, ' ')
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim().length;
+  } catch {
+    return 0;
+  }
+}
+
+/* ── 8 · Degradación funcional ───────────────────────────────────────── */
+async function medirDegradacion(navegador, rev, RAIZ_PROYECTO, LOCAL, conJs) {
+  const absoluto = path.join(RAIZ_PROYECTO, rev.archivo);
+  let html = '';
+  try { html = fs.readFileSync(absoluto, 'utf8'); } catch { return null; }
+
+  // Un panel (noindex) es una aplicación: sin JavaScript no se le pide contenido.
+  const robots = (html.match(/<meta[^>]+name=["']robots["'][^>]*content=["']([^"']*)["']/i) ||
+    html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']robots["']/i) || [, ''])[1];
+  if (/noindex/i.test(robots)) {
+    return { aplica: false, motivo: 'página noindex (panel): la degradación no se evalúa' };
+  }
+
+  const ctx = await navegador.newContext({
+    viewport: { width: 1280, height: 800 },
+    javaScriptEnabled: false,
+  });
+  try {
+    const p = await ctx.newPage();
+    await p.goto(`http://${LOCAL}/${rev.archivo}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await p.waitForTimeout(400);
+    const sinJs = await p.evaluate(MEDIDA_DEGRADACION);
+    const declarado = textoDeclaradoEnHtml(absoluto);
+    return {
+      aplica: true,
+      textoDeclarado: declarado,
+      textoSinJs: sinJs.texto,
+      textoConJs: conJs ? conJs.texto : null,
+      proporcion: declarado ? sinJs.texto / declarado : null,
+      fantasmas: sinJs.fantasmas,
+      canalesConJs: conJs ? conJs.canales : null,
+      canalesSinJs: sinJs.canales,
+    };
+  } catch (e) {
+    return { aplica: false, motivo: 'no se pudo abrir sin JavaScript: ' + String(e.message).split('\n')[0].slice(0, 90) };
+  } finally {
+    await ctx.close().catch(() => {});
+  }
+}
+
 /* ── 7 · Errores de consola (Playwright) ───────────────────────────────
    Se sirve el sitio en local y se abre cada página en Chromium. Solo cuentan
    los errores que produce el propio sitio.
@@ -228,10 +352,16 @@ async function revisarConsola(revisiones, raiz) {
     '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
     '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.txt': 'text/plain; charset=utf-8',
   };
+  /* Puerto del servidor de prueba. Con el control 8 la pasada es más larga, así
+     que dos corridas simultáneas (dos terminales, o el gancho de commit junto a
+     una corrida manual) se pisan: la segunda moría con `EADDRINUSE` y una traza,
+     que es justo lo que hace que un verificador se acabe ignorando. Se prueba un
+     rango corto y, si no hay hueco, se avisa y se sigue con las reglas estáticas. */
   const PUERTO = 8137;
+  let puertoActivo = null;
   const servidor = http.createServer((req, res) => {
     try {
-      const url = new URL(req.url, `http://127.0.0.1:${PUERTO}`);
+      const url = new URL(req.url, `http://127.0.0.1:${puertoActivo || PUERTO}`);
       let rel = decodeURIComponent(url.pathname);
       /* GitHub Pages sirve este repositorio en el subdirectorio /card/, así que
          las rutas absolutas del sitio real empiezan por /card/. Se replica para
@@ -246,7 +376,25 @@ async function revisarConsola(revisiones, raiz) {
       res.end('no encontrado');
     }
   });
-  await new Promise((r) => servidor.listen(PUERTO, '127.0.0.1', r));
+  for (let intento = 0; intento < 5 && puertoActivo === null; intento++) {
+    const candidato = PUERTO + intento;
+    try {
+      await new Promise((resolver, rechazar) => {
+        const alFallar = (e) => rechazar(e);
+        servidor.once('error', alFallar);
+        servidor.listen(candidato, '127.0.0.1', () => {
+          servidor.removeListener('error', alFallar);
+          resolver();
+        });
+      });
+      puertoActivo = candidato;
+    } catch { servidor.removeAllListeners('error'); }
+  }
+  if (puertoActivo === null) {
+    console.warn(`  ⚠ los puertos ${PUERTO}-${PUERTO + 4} están ocupados: se omite la revisión de consola y degradación.`);
+    console.warn('    Cierra la otra corrida de este verificador y vuelve a intentarlo.');
+    return false;
+  }
 
   /* Dominios externos que las páginas cargan. Se comprueba la salida antes de
      medir: lo que no se alcanza se corta y se informa, no se cuenta. */
@@ -283,7 +431,7 @@ async function revisarConsola(revisiones, raiz) {
      formato el aviso de notificaciones de la portada (KZ-QA-GLOBAL-003). */
   console.log(`  navegador de la revisión: ${rutaChrome ? 'Chrome del sistema (' + rutaChrome + ')' : 'Chromium de Playwright'} v${navegador.version()}`);
 
-  const LOCAL = `127.0.0.1:${PUERTO}`;
+  const LOCAL = `127.0.0.1:${puertoActivo}`;
   for (const rev of revisiones) {
     const ctx = await navegador.newContext({ viewport: { width: 1280, height: 800 } });
     const p = await ctx.newPage();
@@ -327,10 +475,53 @@ async function revisarConsola(revisiones, raiz) {
     }
     await p.waitForTimeout(1200);
 
+    /* Con JavaScript: texto visible y canales, medidos ANTES de cerrar el
+       contexto (después la página ya no existe). */
+    const conJs = await p.evaluate(MEDIDA_DEGRADACION).catch(() => null);
+
     rev.consola = [...new Set(errores)];
     rev.externos = [...externos];
     if (rev.consola.length) rev.fallos.push(`${rev.consola.length} error(es) en consola`);
     await ctx.close();
+
+    /* ── 8 · Degradación funcional (sin JavaScript) ─────────────────────────
+       El modo normal de arriba abre SIEMPRE con JavaScript: un bloque que nunca
+       se revela porque el JS falla es invisible para él (no es un error de
+       consola ni una imagen rota). Esta pasada abre la misma página con el
+       JavaScript apagado y comprueba tres cosas:
+
+       a) Nada de «contenido fantasma»: elementos que ocupan espacio y tienen
+          texto pero se pintan con opacidad 0. Es la firma exacta de un reveal
+          que oculta sin red de seguridad. FALLO.
+       b) El texto visible sin JS cubre al menos el 70 % del texto que declara el
+          propio HTML (sin contar <head>, <script> ni <style>). Si el fichero
+          trae el texto, el visitante tiene que poder leerlo; el 30 % restante
+          deja sitio a bloques retirados a propósito y sustituidos por otro
+          equivalente (p. ej. un formulario que se cambia por contacto directo).
+          AVISO: mide calidad de la degradación, no bloquea la publicación.
+       c) Si con JavaScript la página ofrecía un canal de contacto (tel:,
+          mailto: o WhatsApp), sin JavaScript debe conservar al menos uno. FALLO.
+
+       Las páginas `noindex` se saltan: un panel es una aplicación, no un
+       documento, y pedirle contenido sin JavaScript no tiene sentido. */
+    rev.degradacion = await medirDegradacion(navegador, rev, RAIZ_PROYECTO, LOCAL, conJs);
+    if (rev.degradacion && rev.degradacion.aplica) {
+      const d = rev.degradacion;
+      /* Se mide en todas partes; se exige solo con --estricto-sin-js (ver arriba). */
+      const anotar = (texto) => (DEGRADACION_ESTRICTA ? rev.fallos : rev.avisos).push(texto);
+      if (d.fantasmas.length) {
+        anotar(
+          `${d.fantasmas.length} bloque(s) con texto que ocupan espacio pero no se ven sin JavaScript: ` +
+          d.fantasmas.slice(0, 3).join(', ')
+        );
+      }
+      if (d.canalesConJs > 0 && d.canalesSinJs === 0) {
+        anotar('sin JavaScript desaparecen todos los canales de contacto (tel:, mailto: o WhatsApp)');
+      }
+      if (d.proporcion !== null && d.proporcion < 0.7) {
+        rev.avisos.push(`sin JavaScript se lee el ${Math.round(d.proporcion * 100)}% del texto del HTML`);
+      }
+    }
   }
   await navegador.close();
   servidor.close();
@@ -382,6 +573,25 @@ async function revisarConsola(revisiones, raiz) {
     console.log(`${r.conFallos.length ? '✗' : '✓'} ${r.proyecto.nombre}`);
     console.log(`    páginas : ${r.archivos.length}`);
     console.log(`    consola : ${r.conConsola ? 'revisada en Chromium' : 'OMITIDA (--sin-consola o sin Playwright)'}`);
+    console.log(`    sin JS  : ${DEGRADACION_ESTRICTA ? 'BLOQUEANTE (--estricto-sin-js)' : 'medido, no bloqueante (usa --estricto-sin-js para exigirlo)'}`);
+    if (r.conConsola) {
+      const evaluadas = r.revisiones.filter((x) => x.degradacion && x.degradacion.aplica);
+      const saltadas = r.revisiones.filter((x) => x.degradacion && !x.degradacion.aplica).length;
+      if (evaluadas.length) {
+        const conProporcion = evaluadas.filter((x) => x.degradacion.proporcion !== null);
+        const peor = conProporcion.length
+          ? conProporcion.reduce((a, b) => (b.degradacion.proporcion < a.degradacion.proporcion ? b : a))
+          : null;
+        const conFantasmas = evaluadas.filter((x) => x.degradacion.fantasmas.length).length;
+        const sinCanal = evaluadas.filter((x) => x.degradacion.canalesConJs > 0 && x.degradacion.canalesSinJs === 0).length;
+        console.log(`              ${evaluadas.length} página(s) evaluada(s)` +
+          (peor ? ` · el HTML se lee al ${Math.round(peor.degradacion.proporcion * 100)}% como mínimo` : '') +
+          ` · ${conFantasmas} con contenido fantasma · ${sinCanal} sin canal de contacto` +
+          (saltadas ? ` · ${saltadas} noindex omitida(s)` : ''));
+      } else if (saltadas) {
+        console.log(`              no aplica (${saltadas} página(s) noindex)`);
+      }
+    }
     if (!r.archivos.length) console.log('    ⚠ no se encontraron páginas HTML');
     for (const rev of r.conFallos) {
       console.log(`    ✗ ${rev.archivo}`);
@@ -401,6 +611,22 @@ async function revisarConsola(revisiones, raiz) {
     process.exit(1);
   }
   const consolaOk = resultados.every((r) => r.conConsola);
-  console.log(`RESULTADO: OK — ${paginas}/${paginas} páginas en ${resultados.length} proyecto(s) cumplen el estándar${consolaOk ? ', incluida la consola sin errores' : ''}.\n`);
+  /* No se declara «degradación cumplida» si solo se ha medido: en modo
+     informativo se dice cuántas páginas arrastran avisos. Un «OK» que afirme más
+     de lo medido es exactamente el fallo que esta puerta existe para evitar. */
+  const paginasConDeuda = resultados.reduce((n, r) => n + r.revisiones.filter((x) => {
+    const d = x.degradacion;
+    if (!d || !d.aplica) return false;
+    return d.fantasmas.length > 0
+      || (d.canalesConJs > 0 && d.canalesSinJs === 0)
+      || (d.proporcion !== null && d.proporcion < 0.7);
+  }).length, 0);
+  const degradacion = !consolaOk
+    ? ''
+    : DEGRADACION_ESTRICTA
+      ? ', incluida la consola sin errores y la degradación sin JavaScript'
+      : `, incluida la consola sin errores. Degradación sin JavaScript MEDIDA en modo informativo` +
+        (paginasConDeuda ? `: ${paginasConDeuda} página(s) con deuda, no bloquean` : ': sin deuda detectada');
+  console.log(`RESULTADO: OK — ${paginas}/${paginas} páginas en ${resultados.length} proyecto(s) cumplen el estándar${degradacion}.\n`);
   process.exit(0);
 })();

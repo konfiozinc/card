@@ -32,6 +32,11 @@ exclude:
   - docs
   # Herramientas, pruebas, scripts de respaldo y despliegue.
   - herramientas
+  # KZ-AGENCIA-AUDIT-001 · hallazgo #10: `pruebas/` NO estaba excluido y 17 de sus
+  # 18 archivos versionados se servían en konfiozinc.github.io/card/pruebas/ (todos
+  # menos los que empiezan por «.», que Jekyll excluye siempre). Son scripts de
+  # operación y auditoría: no forman parte del sitio.
+  - pruebas
   # KZ-TECH-001: biblioteca y laboratorio internos; Harness integra solo piezas aprobadas.
   - design-system
   # Código de las Cloud Functions y su configuración.
