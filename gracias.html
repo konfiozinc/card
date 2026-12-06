@@ -10,17 +10,6 @@
 <meta name="theme-color" content="#050B14">
 <link rel="canonical" href="https://konfiozinc.github.io/card/gracias.html">
 
-<!-- Google Analytics 4 (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0JKTZNMPWX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0JKTZNMPWX', {
-    send_page_view: true,
-    cookie_flags: 'SameSite=None;Secure'
-  });
-</script>
 <meta name="google-site-verification" content="8cqMe9uCjlMuvUzvNSzgMcjifl9tCk17YhZJ04eFjwU" />
 
 <!-- Open Graph -->
@@ -357,16 +346,57 @@
 
 <script src="assets/js/main.js" defer></script>
 
-<!-- Evento de conversión: el usuario llegó a la página de gracias tras enviar el formulario -->
+<!-- KZ-AGENCIA A3.1 · Conversión real (generate_lead).
+     El formulario (assets/js/main.js) escribe en sessionStorage una señal de
+     UN SOLO USO —{token, ts}— únicamente cuando el Worker confirma
+     `saved:true`. Aquí se consume: se borra SIEMPRE (haya consentimiento o no,
+     para que no dispare más tarde) y solo se envía el evento si la señal es
+     válida (< 5 min), tiene token y el usuario aceptó la medición.
+     Se retiró el bloque anterior, que enviaba 'conversion' con la sola
+     condición de que gtag existiera: disparaba en cada carga, también en
+     recargas y accesos directos, y fabricaba conversiones.
+     Sin datos personales en el evento: solo el token, como identificador de
+     auditoría. -->
 <script>
-  if (typeof gtag === 'function') {
-    gtag('event', 'conversion', {
-      event_category: 'conversion',
-      event_label: 'formulario_enviado',
-      value: 1,
-      transport_type: 'beacon'
-    });
-  }
+  (function () {
+    var CLAVE = 'kz_lead_pending';
+    var VALIDEZ_MS = 5 * 60 * 1000;   /* 5 minutos */
+
+    function consumir() {
+      var crudo = null;
+      try { crudo = window.sessionStorage.getItem(CLAVE); } catch (e) { return; }
+      if (!crudo) return;   /* acceso directo, recarga o envío fallido: no hay señal */
+
+      /* Consumo único: se borra siempre, haya o no consentimiento. */
+      try { window.sessionStorage.removeItem(CLAVE); } catch (e) {}
+
+      var dato = null;
+      try { dato = JSON.parse(crudo); } catch (e) { dato = null; }
+      if (!dato || typeof dato.token !== 'string' || dato.token === '') return;
+      if (typeof dato.ts !== 'number' || !isFinite(dato.ts)) return;
+      if (Date.now() - dato.ts > VALIDEZ_MS) return;   /* señal vieja: no dispara */
+
+      /* Consentimiento leído de la misma clave y formato que usa main.js. */
+      var consentimiento = null;
+      try {
+        var guardado = window.localStorage.getItem('kz_medicion');
+        var o = guardado ? JSON.parse(guardado) : null;
+        consentimiento = o && o.v;
+      } catch (e) { consentimiento = null; }
+      if (consentimiento !== 'si') return;
+
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'generate_lead', { token: dato.token });
+    }
+
+    /* main.js va con `defer`: hay que esperar a que termine de arrancar para que
+       initGA4() haya creado window.gtag. */
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', consumir);
+    } else {
+      consumir();
+    }
+  })();
 </script>
 <script src="assets/js/push.js" defer></script>
 </body>

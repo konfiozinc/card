@@ -1390,3 +1390,8 @@ p a:not(.btn):not(.kz-chip),
     width: 100%;
   }
 }
+
+/* El aviso de cookies de medicion (.kz-cookies) ya NO vive aqui.
+   A3.3 lo movio a assets/css/consentimiento.css, que main.js inyecta en las
+   39 paginas: la portada no carga este archivo y el aviso salia sin estilar.
+   No volver a anadir esas reglas en este fichero. */

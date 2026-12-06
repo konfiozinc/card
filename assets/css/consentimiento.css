@@ -1,0 +1,72 @@
+/* ══════════════════════════════════════════════════════════════════════
+   KONFÍO ZINC · Aviso de cookies de medición (GA4)
+
+   A3.3 · Esta hoja existe porque el bloque vivía en assets/css/styles.css y
+   la PORTADA no carga esa hoja (usa premium-assets/styles.css): el aviso
+   salía sin estilar, con botones de 27 px y tapados por el header fijo.
+   Ahora la inyecta main.js en las 39 páginas que lo cargan, sin tocar el
+   HTML. Si no llega a cargar, `crearBannerMedicion()` aplica un respaldo en
+   línea y el aviso sigue siendo legible y operable.
+
+   Barra en el FLUJO del documento: `position: relative`, insertada por
+   main.js como PRIMER hijo del <body>. Al ocupar espacio real no puede
+   tapar ningún control: el solape es imposible por construcción, no por
+   coordenadas.
+
+   Los colores llevan respaldo explícito porque `kz-tokens.css` solo lo
+   cargan algunas páginas; así la barra se ve igual en las 67.
+   ══════════════════════════════════════════════════════════════════════ */
+.kz-cookies {
+  position: relative;
+  z-index: 1;
+  /* El header es fixed y mide --header-h: sin este margen el aviso queda
+     debajo de él y le intercepta el clic (medido: elementFromPoint devolvía
+     site-header). Con el margen, el aviso arranca justo bajo el header. */
+  margin-top: var(--header-h, 72px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 14px max(20px, env(safe-area-inset-left))
+           calc(14px + env(safe-area-inset-bottom, 0px))
+           max(20px, env(safe-area-inset-right));
+  background: var(--kz-surface, #101C35);
+  color: var(--kz-text, #ffffff);
+  border-top: 2px solid var(--kz-cyan, #00E5FF);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.kz-cookies__texto { margin: 0; max-width: 70ch; flex: 1 1 320px; }
+.kz-cookies__texto a { color: var(--kz-cyan, #00E5FF); text-decoration: underline; }
+.kz-cookies__acciones { display: flex; gap: 10px; flex: 0 0 auto; }
+.kz-cookies__btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .15s ease, background .2s ease, color .2s ease;
+}
+.kz-cookies__btn--ok { background: var(--kz-cyan, #00E5FF); color: #050B14; }
+.kz-cookies__btn--ghost { background: transparent; color: var(--kz-text, #fff); border-color: var(--kz-border, #52678F); }
+.kz-cookies__btn:hover { transform: translateY(-1px); }
+.kz-cookies__btn:focus-visible { outline: 2px solid var(--kz-focus, #39DFF5); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .kz-cookies {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px max(14px, env(safe-area-inset-left))
+             calc(12px + env(safe-area-inset-bottom, 0px))
+             max(14px, env(safe-area-inset-right));
+    font-size: .85rem;
+  }
+  .kz-cookies__texto { max-width: none; }
+  .kz-cookies__acciones { width: 100%; }
+  .kz-cookies__btn { flex: 1 1 0; }
+}
