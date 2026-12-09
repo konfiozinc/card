@@ -1,0 +1,548 @@
+{
+  "generado": "2026-12-09",
+  "proyectos": [
+    {
+      "title": "Carolina Carelli — Decoración de fiestas y eventos",
+      "url": "https://konfiozinc.github.io/decoradora_de_fiestas/",
+      "img": "assets/img/portafolio/decoradora_de_fiestas.jpg",
+      "sector": "Eventos · Decoración",
+      "challenge": "Mostraba sus montajes en publicaciones desordenadas y perdía clientes que no encontraban precios, paquetes ni temáticas disponibles.",
+      "solution": "Creamos un catálogo por temáticas con paquetes, adicionales, galería de montajes reales y formulario de cotización con la fecha del evento.",
+      "categorias": [
+        "catalogos"
+      ],
+      "caseName": "Carolina Carelli · Eventos",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Dra. Amanda Méndez — Cirujana dentista",
+      "url": "https://konfiozinc.github.io/cirujana_dentista/",
+      "img": "assets/img/portafolio/cirujana_dentista.jpg",
+      "sector": "Salud · Cirugía dental",
+      "challenge": "Los pacientes llegaban sin saber qué procedimientos realizaba la doctora y llamaban a la clínica para preguntar lo mismo sobre cuidados previos y posteriores.",
+      "solution": "Creamos una tarjeta digital con procedimientos, indicaciones y galería de casos, más un menú de cuidados por procedimiento accesible con QR en la sala de espera.",
+      "categorias": [
+        "tarjetas",
+        "menus"
+      ],
+      "caseName": "Dra. Amanda Méndez · Cirugía dental",
+      "tipo": "cliente"
+    },
+    {
+      "title": "EL TITI — Restaurante de comidas rápidas",
+      "url": "https://konfiozinc.github.io/eltiti/",
+      "img": "assets/img/portafolio/eltiti.jpg",
+      "sector": "Gastronomía · Restaurante",
+      "challenge": "El menú impreso se desactualizaba, no mostraba fotos y obligaba a los clientes a preguntar precios y disponibilidad.",
+      "solution": "Creamos un menú digital con fotos de los platos, precios actualizados, promociones del día y pedido directo por WhatsApp desde el QR de las mesas.",
+      "categorias": [
+        "menus",
+        "qr"
+      ],
+      "caseName": "EL TITI · Restaurante",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Colsabor — Comida saludable",
+      "url": "https://konfiozinc.github.io/colsabor/",
+      "img": "assets/img/portafolio/colsabor.jpg",
+      "sector": "Gastronomía · Comida saludable",
+      "challenge": "Los planes semanales se coordinaban por mensajes sueltos y se perdían pedidos recurrentes de clientes de oficina.",
+      "solution": "Diseñamos un menú digital con platos por plan, opciones de almuerzo semanal, precios por porción, programación de pedidos y QR para oficinas.",
+      "categorias": [
+        "menus"
+      ],
+      "caseName": "Colsabor · Comida saludable",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Abogados DTA — Firma jurídica",
+      "url": "https://konfiozinc.github.io/abogados-dta/",
+      "img": "assets/img/portafolio/abogados-dta.jpg",
+      "sector": "Servicios legales",
+      "challenge": "La firma no transmitía la autoridad que tiene en el mundo digital y perdía consultas frente a competidores con mejor presencia web.",
+      "solution": "Diseñamos una landing con áreas de práctica, casos representativos, credenciales del equipo y formulario de consulta con seguimiento automatizado.",
+      "categorias": [
+        "landing"
+      ],
+      "caseName": "Abogados DTA · Legal",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Nandy Nails — Uñas y manicure",
+      "url": "https://konfiozinc.github.io/nandy-nails/",
+      "img": "assets/img/portafolio/nandy-nails.jpg",
+      "sector": "Belleza · Uñas",
+      "challenge": "El catálogo de diseños estaba disperso en sus perfiles y las clientas preguntaban precios y disponibilidad durante todo el día.",
+      "solution": "Creamos una tarjeta digital con galería de diseños por categoría, lista de precios, combos, agenda y QR instalado en el local.",
+      "categorias": [
+        "tarjetas",
+        "qr"
+      ],
+      "caseName": "Nandy Nails · Uñas",
+      "tipo": "cliente"
+    },
+    {
+      "title": "NP Style — Salón de belleza",
+      "url": "https://konfiozinc.github.io/np-style/",
+      "img": "assets/img/portafolio/np-style.jpg",
+      "sector": "Belleza · Salón",
+      "challenge": "Su imagen digital era débil frente a otros salones de la misma zona y no tenía un lugar único donde ver servicios, precios y disponibilidad.",
+      "solution": "Desarrollamos una tarjeta MINI WEB PRO con servicios, precios, presentación del equipo, reseñas, ubicación con mapa, enlaces a sus perfiles y botón de cita directa.",
+      "categorias": [
+        "tarjetas"
+      ],
+      "caseName": "NP Style · Salón de belleza",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Mega Express — Demostración de internet",
+      "url": "https://konfiozinc.github.io/mega-express/",
+      "img": "assets/img/portafolio/mega-express.jpg",
+      "sector": "Servicios · Internet",
+      "challenge": "Mega Express ofrece internet por fibra óptica y necesitaba un enlace propio para presentar el plan, sus condiciones y validar cobertura, con contacto directo.",
+      "solution": "Publicamos una tarjeta digital con el plan y su precio, las condiciones del servicio (sin estudio de crédito, apto para reportados y para cualquier nacionalidad), validación de cobertura por WhatsApp y un código QR para compartirla.",
+      "categorias": [
+        "landing"
+      ],
+      "caseName": "Mega Express · Demostración",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Calixto Acordeón Mágico — Música y espectáculos",
+      "url": "https://konfiozinc.github.io/calixto_acordeon_magico/",
+      "img": "assets/img/portafolio/calixto_acordeon_magico.jpg",
+      "sector": "Música · Espectáculos",
+      "challenge": "El artista se promocionaba solo con videos sueltos en sus perfiles y perdía contrataciones por no tener un enlace profesional con su información.",
+      "solution": "Diseñamos una landing con repertorio, videos, fotos de eventos, rider técnico y formulario de contratación, más un QR impreso en tarjetas de presentación y pendones.",
+      "categorias": [
+        "landing",
+        "qr"
+      ],
+      "caseName": "Calixto Acordeón Mágico · Música",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Quiromasajes GAP — Salud y bienestar",
+      "url": "https://konfiozinc.github.io/quiromasajes-gap/",
+      "img": "assets/img/portafolio/quiromasajes-gap.jpg",
+      "sector": "Salud · Bienestar",
+      "challenge": "Los clientes preguntaban por tipos de masaje, duración y precios, y el terapeuta respondía lo mismo entre sesión y sesión.",
+      "solution": "Creamos una tarjeta digital con servicios de quiromasaje, duración, precios, beneficios por tratamiento, ubicación y reserva directa por WhatsApp.",
+      "categorias": [
+        "tarjetas"
+      ],
+      "caseName": "Quiromasajes GAP · Bienestar",
+      "tipo": "cliente"
+    },
+    {
+      "title": "NBC Company — Comercio de utensilios",
+      "url": "https://konfiozinc.github.io/nbc-company/",
+      "img": "assets/img/portafolio/nbc-company.jpg",
+      "sector": "Comercio · Utensilios y menaje",
+      "challenge": "El portafolio de productos vivía en archivos que se desactualizaban y que no mostraban precios ni disponibilidad real.",
+      "solution": "Montamos un catálogo digital por líneas de producto con referencias, precios, presentaciones y botón de pedido por WhatsApp, más un QR para ferias y vitrina.",
+      "categorias": [
+        "catalogos",
+        "qr"
+      ],
+      "caseName": "NBC Company · Comercio",
+      "tipo": "cliente"
+    },
+    {
+      "title": "NutrDrink — Productos nutricionales",
+      "url": "https://konfiozinc.github.io/nutridrink/",
+      "img": "assets/img/portafolio/nutridrink.jpg",
+      "sector": "Comercio · Productos nutricionales",
+      "challenge": "El equipo humano no alcanzaba a responder la cantidad de preguntas sobre productos, precios y envíos en las horas pico.",
+      "solution": "Implementamos un agente IA con la información de cada producto, precios, promociones, envíos y pagos, con escalamiento a un asesor humano para cerrar la venta.",
+      "categorias": [
+        "agentes",
+        "landing"
+      ],
+      "caseName": "NutrDrink · Productos nutricionales",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Adopta Pets — Adopción responsable de mascotas",
+      "url": "https://konfiozinc.github.io/adopta/",
+      "img": "assets/img/portafolio/adopta.jpg",
+      "sector": "Mascotas · Adopción y refugios",
+      "challenge": "Los refugios y fundaciones publicaban sus mascotas dispersas en redes sociales: cada adopción dependía de que alguien viera la publicación correcta en el momento correcto.",
+      "solution": "Construimos una aplicación web instalable (PWA) con fichas de mascotas, filtros por ciudad y especie, y contacto directo con el refugio, todo desde un solo enlace y sin pasar por tiendas de aplicaciones.",
+      "categorias": [
+        "landing"
+      ],
+      "caseName": "Adopta Pets · Mascotas",
+      "tipo": "cliente"
+    },
+    {
+      "title": "DTA Chanclas — Catálogo digital y emprendimiento",
+      "url": "https://konfiozinc.github.io/proyecto-dta/",
+      "img": "assets/img/portafolio/proyecto-dta.jpg",
+      "sector": "Moda · Calzado · Emprendimiento",
+      "challenge": "El negocio vendía por WhatsApp con fotos sueltas y listas de precios desactualizadas: cada interesado preguntaba lo mismo y se perdían ventas por no tener una vitrina clara.",
+      "solution": "Diseñamos un catálogo digital con productos, fotos y precios siempre al día, un formulario que registra a cada interesado y una sección para quienes quieren emprender con la marca.",
+      "categorias": [
+        "catalogos"
+      ],
+      "caseName": "DTA Chanclas · Catálogo",
+      "tipo": "cliente"
+    },
+    {
+      "title": "SAMEM — Seguridad en el hogar",
+      "url": "https://konfiozinc.github.io/samem/",
+      "img": "assets/img/portafolio/samem.jpg",
+      "sector": "Seguridad · Hogar",
+      "challenge": "Los servicios de instalación y mantenimiento se explicaban por teléfono o en persona, sin un enlace donde mostrar el alcance del trabajo.",
+      "solution": "Tarjeta digital con los servicios (cámaras de seguridad, alarmas y plataformas de elevación), fotos y botones directos a WhatsApp.",
+      "categorias": [
+        "tarjetas"
+      ],
+      "caseName": "SAMEM · Seguridad",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Deicy Buitrago — Administración de propiedad horizontal",
+      "url": "https://konfiozinc.github.io/deicy-buitrago/",
+      "img": "assets/img/portafolio/deicy-buitrago.jpg",
+      "sector": "Propiedad horizontal · Administración",
+      "challenge": "Su perfil profesional se presentaba de forma dispersa; los copropietarios no tenían un enlace único con su trayectoria y servicios.",
+      "solution": "Tarjeta digital con su perfil, su especialización en gerencia y PNL, los servicios y el contacto directo.",
+      "categorias": [
+        "tarjetas"
+      ],
+      "caseName": "Deicy Buitrago · Administración",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Make-up — Nicole Montalvo · Belleza integral",
+      "url": "https://konfiozinc.github.io/make-up/",
+      "img": "assets/img/portafolio/make-up.jpg",
+      "sector": "Belleza · Maquillaje",
+      "challenge": "Las clientas preguntaban servicios y disponibilidad por mensajes sueltos, sin un lugar con la oferta completa.",
+      "solution": "Tarjeta digital con visajismo, maquillaje HD, colorimetría y peinados de gala, con agenda de citas por WhatsApp.",
+      "categorias": [
+        "tarjetas"
+      ],
+      "caseName": "Make-up · Belleza",
+      "tipo": "cliente"
+    },
+    {
+      "title": "UneFibra — Internet por fibra óptica",
+      "url": "https://konfiozinc.github.io/unefibra/",
+      "img": "assets/img/portafolio/unefibra.jpg",
+      "sector": "Telecomunicaciones · Fibra óptica",
+      "challenge": "La oferta de fibra óptica se explicaba por llamadas, sin una página que mostrara planes, cobertura y precios claros.",
+      "solution": "Landing con planes de fibra óptica, precios desde $50.000, consulta de cobertura por barrio y solicitud de instalación.",
+      "categorias": [
+        "landing"
+      ],
+      "caseName": "UneFibra · Internet",
+      "tipo": "cliente"
+    },
+    {
+      "title": "UneFibra SAS — Tarjeta digital del equipo comercial",
+      "url": "https://konfiozinc.github.io/unefibra-card/",
+      "img": "assets/img/portafolio/unefibra-card.jpg",
+      "sector": "Telecomunicaciones · Tarjeta corporativa",
+      "categorias": [
+        "tarjetas"
+      ],
+      "tipo": "cliente",
+      "challenge": "El equipo comercial no tenía una tarjeta propia: enviaba capturas del sitio y perdía credibilidad en la primera visita.",
+      "solution": "Tarjeta digital del asesor con planes, cobertura y contacto directo por WhatsApp, separada del sitio general de la empresa.",
+      "caseName": "UneFibra · Tarjeta comercial"
+    },
+    {
+      "title": "Konfio Sports — Demostración deportiva",
+      "url": "https://konfiozinc.github.io/konfio-sports/",
+      "img": "assets/img/portafolio/konfio-sports.jpg",
+      "sector": "Entretenimiento · Fútbol",
+      "challenge": "Los aficionados no encontraban en un solo lugar las señales abiertas para ver fútbol gratis.",
+      "solution": "Landing que reúne canales y señales abiertas de fútbol colombiano, sudamericano, español y europeo.",
+      "categorias": [
+        "productos"
+      ],
+      "caseName": "Konfio Sports · Deportes",
+      "tipo": "producto"
+    },
+    {
+      "title": "Postres Snoopy — Postres artesanales con pedido por WhatsApp",
+      "url": "https://konfiozinc.github.io/postres/",
+      "img": "assets/img/portafolio/postres.jpg",
+      "sector": "Gastronomía · Postres",
+      "challenge": "Los pedidos llegaban por mensajes sueltos: el negocio tenía que preguntar producto por producto y el cliente no veía los precios ni las opciones en un solo lugar.",
+      "solution": "Landing de negocio con catálogo de 6 postres, carrito que conserva lo elegido al cerrar la página y un pedido que se arma solo para WhatsApp.",
+      "categorias": [
+        "landing"
+      ],
+      "caseName": "Postres Snoopy · Postres",
+      "tipo": "cliente"
+    },
+    {
+      "title": "PlatoScan — Calorías y macros con una foto (app web instalable)",
+      "url": "https://konfiozinc.github.io/platoscan/",
+      "img": "assets/img/portafolio/platoscan.jpg",
+      "sector": "Producto propio · App con IA",
+      "challenge": "Contar calorías obliga a buscar cada alimento y pesar las porciones; la mayoría abandona en la primera semana.",
+      "solution": "App web instalable que analiza una foto del plato con IA y devuelve calorías y macronutrientes, con panel diario, racha, metas personalizadas, progreso de peso y modo claro/oscuro.",
+      "categorias": [
+        "productos"
+      ],
+      "caseName": "PlatoScan · Producto propio",
+      "tipo": "producto"
+    },
+    {
+      "title": "Pangea — Coordinación sin conexión para comunidades aisladas",
+      "url": "https://konfiozinc.github.io/pangea/",
+      "img": "assets/img/portafolio/pangea.jpg",
+      "sector": "Producto propio · App offline",
+      "challenge": "Las herramientas de coordinación dan por supuesto lo que en muchos lugares no existe: conexión, electricidad, una cuenta o un servidor.",
+      "solution": "App web que opera sin servidores, sin cuentas y sin conexión: traducción, emparejamiento entre problemas y capacidades, verificación por consenso, archivo del conocimiento y alertas que viajan sin internet.",
+      "categorias": [
+        "productos"
+      ],
+      "caseName": "Pangea · Producto propio",
+      "tipo": "producto"
+    },
+    {
+      "title": "Tarjeta Pre — La tarjeta digital de KONFÍO ZINC",
+      "url": "https://konfiozinc.github.io/tarjetapre/",
+      "img": "assets/img/portafolio/tarjeta-pre.jpg",
+      "sector": "Producto propio · Tarjeta digital",
+      "challenge": "La agencia necesitaba mostrar en vivo cómo se ve una tarjeta digital terminada, no solo describirla.",
+      "solution": "Tarjeta digital de la agencia con presentación, contacto directo, redes y código QR, publicada como ejemplo real del producto.",
+      "categorias": [
+        "productos"
+      ],
+      "caseName": "Tarjeta Pre · Producto propio",
+      "tipo": "producto"
+    },
+    {
+      "title": "Red CaliNet — Landing page de streaming, tecnología, seguros y trámites",
+      "url": "https://konfiozinc.github.io/redcalinet/",
+      "img": "assets/img/portafolio/redcalinet.jpg",
+      "sector": "Servicios · Streaming y tecnología",
+      "challenge": "Red CaliNet no tenía presencia web propia: sus servicios de streaming, tecnología, seguros y trámites se consultaban solo por mensaje directo, sin un enlace único para compartir.",
+      "solution": "Creamos una landing page con sus cuatro líneas de servicio, horario, ubicación y un formulario que abre WhatsApp con el mensaje listo. Diseño azul de marca, mobile-first y con SEO + JSON-LD.",
+      "categorias": [
+        "landing"
+      ],
+      "caseName": "Red CaliNet · Streaming y tecnología",
+      "tipo": "cliente"
+    },
+    {
+      "title": "BIG MAIK — Menú digital de parrilla con carrito",
+      "url": "https://konfiozinc.github.io/bigmaik/",
+      "img": "assets/img/portafolio/bigmaik.jpg",
+      "sector": "Gastronomía · Parrilla",
+      "categorias": [
+        "menus",
+        "qr"
+      ],
+      "destacado": true,
+      "challenge": "La carta se enviaba por WhatsApp en fotos sueltas: el cliente preguntaba precios uno por uno y el pedido llegaba desordenado.",
+      "solution": "Menú digital con categorías, buscador, carrito y pedido directo por WhatsApp, más panel propio para cambiar platos, precios y fotos sin depender de la agencia. Proyecto homologado como Gold Standard.",
+      "caseName": "BIG MAIK · Parrilla",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Brosty Papas — Hamburguesas y salchipapas artesanales",
+      "url": "https://konfiozinc.github.io/brosty-papas/",
+      "img": "assets/img/portafolio/brosty-papas.jpg",
+      "sector": "Gastronomía · Comida rápida",
+      "categorias": [
+        "menus"
+      ],
+      "challenge": "El negocio vendía por redes sociales y perdía pedidos en los comentarios, sin un menú único que consultar.",
+      "solution": "Menú digital con productos, combos y adiciones, con pedido que llega al WhatsApp del negocio ya organizado.",
+      "caseName": "Brosty Papas · Comida rápida",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Calzados ISA Arenas — Catálogo mayorista de calzado",
+      "url": "https://konfiozinc.github.io/isa-arenas/",
+      "img": "assets/img/portafolio/isa-arenas.jpg",
+      "sector": "Comercio · Calzado",
+      "categorias": [
+        "catalogos",
+        "qr"
+      ],
+      "challenge": "El catálogo de calzado se compartía como PDF y quedaba viejo al primer cambio de precio; el cliente mayorista no sabía qué referencias había.",
+      "solution": "Catálogo digital con referencias, tallas y precios, pedido mínimo visible, y panel propio para actualizar productos y fotos.",
+      "caseName": "Calzados ISA Arenas · Calzado",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Carnicería La Milagrosa — Tarjeta digital con servicios",
+      "url": "https://konfiozinc.github.io/carniceria_la_milagrosa/",
+      "img": "assets/img/portafolio/carniceria-la-milagrosa.jpg",
+      "sector": "Comercio · Carnicería",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "Los clientes preguntaban horarios, ubicación y cortes disponibles por mensajes repetidos todos los días.",
+      "solution": "Tarjeta digital con servicios, horarios, ubicación y contacto directo, lista para compartir en un solo enlace.",
+      "caseName": "Carnicería La Milagrosa · Carnicería",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Carranga — Agrupación musical profesional",
+      "url": "https://konfiozinc.github.io/the-big-bang-carranga/",
+      "img": "assets/img/portafolio/carranga.jpg",
+      "sector": "Eventos · Música",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "El grupo dependía del voz a voz: no tenía dónde mostrar repertorio, fotos y contacto para contrataciones.",
+      "solution": "Tarjeta digital con presentación, repertorio, galería y contacto para eventos, en un enlace que se comparte por WhatsApp.",
+      "caseName": "Carranga · Música y eventos",
+      "tipo": "cliente"
+    },
+    {
+      "title": "COMANDO — Sonido y pickup para eventos",
+      "url": "https://konfiozinc.github.io/comando/",
+      "img": "assets/img/portafolio/comando.jpg",
+      "sector": "Eventos · Sonido",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "Cada cotización empezaba desde cero por WhatsApp, sin una ficha que explicara equipos y servicios.",
+      "solution": "Tarjeta digital con servicios de sonido y pickup, equipos y contacto directo para cotizar.",
+      "caseName": "COMANDO · Sonido y eventos",
+      "tipo": "cliente"
+    },
+    {
+      "title": "David Andrés Gutiérrez — Ventas y avalúos",
+      "url": "https://konfiozinc.github.io/dg_ventas_avaluos/",
+      "img": "assets/img/portafolio/dg-ventas-avaluos.jpg",
+      "sector": "Inmobiliario · Avalúos",
+      "categorias": [
+        "tarjetas",
+        "qr"
+      ],
+      "challenge": "Un profesional inmobiliario que necesitaba una presentación seria y móvil para enviar a clientes y colegas.",
+      "solution": "Tarjeta digital con perfil, servicios de venta y avalúo, y contacto directo; incluye código QR para compartir en impresos.",
+      "caseName": "David A. Gutiérrez · Avalúos",
+      "tipo": "cliente"
+    },
+    {
+      "title": "DondeCompro — Centro de acceso comercial",
+      "url": "https://konfiozinc.github.io/dondecompro/",
+      "img": "assets/img/portafolio/dondecompro.jpg",
+      "sector": "Comercio · Directorio",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "Un directorio comercial que necesitaba explicarse en segundos y captar proveedores sin un sitio completo.",
+      "solution": "Tarjeta digital con la propuesta del directorio, beneficios y contacto inmediato por WhatsApp.",
+      "caseName": "DondeCompro · Directorio comercial",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Fabián Rincón C. — Abogado · FRC Alianza Legal",
+      "url": "https://konfiozinc.github.io/fcr_alianza_legal/",
+      "img": "assets/img/portafolio/fabian-rincon.jpg",
+      "sector": "Legal · Abogados",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "El abogado entregaba su hoja de vida en PDF, poco práctica desde el celular del cliente.",
+      "solution": "Tarjeta digital con perfil profesional, áreas de práctica y contacto, pensada para abrirse en el móvil.",
+      "caseName": "Fabián Rincón · Abogado",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Fumig Master — Manejo integrado de plagas",
+      "url": "https://konfiozinc.github.io/fumig_master/",
+      "img": "assets/img/portafolio/fumig-master.jpg",
+      "sector": "Servicios · Fumigación",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "Servicio técnico sin presencia digital: los clientes no encontraban certificaciones ni forma de agendar.",
+      "solution": "Tarjeta digital con servicios, cobertura y contacto directo para agendar la visita.",
+      "caseName": "Fumig Master · Fumigación",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Fumigación Monterrey — Control de plagas",
+      "url": "https://konfiozinc.github.io/fumigaciones-monterrey/",
+      "img": "assets/img/portafolio/fumigaciones-monterrey.jpg",
+      "sector": "Servicios · Fumigación",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "Competía en un mercado local saturado sin una ficha que transmitiera confianza y métodos de trabajo.",
+      "solution": "Tarjeta digital con servicios, explicación del proceso y contacto para cotizar en el momento.",
+      "caseName": "Fumigación Monterrey · Control de plagas",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Gael Pineda — Multiservicios y lotes campestres",
+      "url": "https://konfiozinc.github.io/gp/",
+      "img": "assets/img/portafolio/gael-pineda.jpg",
+      "sector": "Inmobiliario · Lotes",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "Un corredor de lotes campestres que enviaba fotos sin contexto ni precios de referencia.",
+      "solution": "Tarjeta digital con oferta de lotes, multiservicios y contacto directo para asesoría.",
+      "caseName": "Gael Pineda · Lotes campestres",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Juliana Zapata A. — Century 21 Radial",
+      "url": "https://konfiozinc.github.io/century_21_radial/",
+      "img": "assets/img/portafolio/juliana-zapata.jpg",
+      "sector": "Inmobiliario · Finca raíz",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "La agente necesitaba una tarjeta a la altura de una marca internacional, lista para compartir con compradores.",
+      "solution": "Tarjeta digital con perfil, inmuebles, servicios y contacto, con la identidad de la franquicia respetada.",
+      "caseName": "Juliana Zapata · Century 21",
+      "tipo": "cliente"
+    },
+    {
+      "title": "La Cañada Style — Peluquería profesional",
+      "url": "https://konfiozinc.github.io/ca-ada_style/",
+      "img": "assets/img/portafolio/la-canada-style.jpg",
+      "sector": "Belleza · Peluquería",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "La peluquería recibía mensajes preguntando servicios y precios, siempre con las mismas dudas.",
+      "solution": "Tarjeta digital con servicios, precios de referencia y contacto directo para reservar.",
+      "caseName": "La Cañada Style · Peluquería",
+      "tipo": "cliente"
+    },
+    {
+      "title": "Lizeth Lozano — Contadora pública",
+      "url": "https://konfiozinc.github.io/lizeth_lozano/",
+      "img": "assets/img/portafolio/lizeth-lozano.jpg",
+      "sector": "Contable · Servicios",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "Servicios contables explicados de viva voz, sin material que el cliente pudiera leer con calma.",
+      "solution": "Tarjeta digital con servicios contables, público objetivo y contacto directo para agendar.",
+      "caseName": "Lizeth Lozano · Contadora",
+      "tipo": "cliente"
+    },
+    {
+      "title": "PRORED · FEDPAZCO — Red de profesionales",
+      "url": "https://konfiozinc.github.io/prored_fedpazco/",
+      "img": "assets/img/portafolio/prored-fedpazco.jpg",
+      "sector": "Institucional · Gremio",
+      "categorias": [
+        "tarjetas"
+      ],
+      "challenge": "Una red gremial que necesitaba presentar su propósito y afiliación sin desarrollar un sitio completo.",
+      "solution": "Tarjeta digital con propósito, beneficios de afiliación y contacto para vinculación.",
+      "caseName": "PRORED · FEDPAZCO",
+      "tipo": "cliente"
+    }
+  ]
+}

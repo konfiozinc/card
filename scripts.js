@@ -207,7 +207,6 @@
     ['Calixto Acordeón Mágico', 'https://konfiozinc.github.io/calixto_acordeon_magico/'],
     ['The Big Bang Carranga', 'https://konfiozinc.github.io/the-big-bang-carranga/'],
     ['Deicy Buitrago', 'https://konfiozinc.github.io/deicy-buitrago/'],
-    ['Nómina Centinela', 'https://konfiozinc.github.io/nomina_centinela/'],
     ['PRORED Fedpazco', 'https://konfiozinc.github.io/prored_fedpazco/'],
     ['Konfío Sports', 'https://konfiozinc.github.io/konfio-sports/']
   ];

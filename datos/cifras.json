@@ -1,0 +1,39 @@
+{
+  "_nota": "FUENTE ÚNICA de las cifras comerciales. Si cambia el inventario, cambian aquí y el validador lo exige.",
+  "proyectosYProductos": 41,
+  "proyectosDeClientes": 37,
+  "productosPropios": 4,
+  "sectoresAtendidos": 13,
+  "_titular": "41 proyectos y productos digitales. Soluciones reales que hablan por nosotros.",
+  "_etiquetas": {
+    "proyectosYProductos": "Proyectos y productos",
+    "proyectosDeClientes": "Proyectos de clientes",
+    "productosPropios": "Productos KONFÍO ZINC",
+    "sectoresAtendidos": "Sectores atendidos"
+  },
+  "_retiradas": {
+    "58 proyectos entregados": "Retirada provisionalmente por el SEO Director el 9-dic-2026: no hay fuente que la respalde.",
+    "40 clientes satisfechos": "Fuera de la banda: es una afirmación sin fuente contable, igual que la del 58. Se queda en el fichero, no en la página.",
+    "2 años de experiencia": "Fuera de la banda: el Director no la incluyó en su decisión. Se queda en el fichero."
+  },
+  "_noPublicadas": {
+    "clientesSatisfechos": 40,
+    "añosDeExperiencia": 2
+  },
+  "_sectoresDetectados": [
+    "Belleza",
+    "Comercio",
+    "Contable",
+    "Eventos",
+    "Gastronomía",
+    "Inmobiliario",
+    "Institucional",
+    "Legal",
+    "Mascotas",
+    "Salud",
+    "Seguridad",
+    "Servicios",
+    "Telecomunicaciones"
+  ],
+  "_comprobacion": "37 proyectos de clientes + 4 productos propios = 41"
+}

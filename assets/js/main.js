@@ -738,7 +738,6 @@
     ['ALÍ Binary — Señales de trading en tiempo real', 'https://konfiozinc.github.io/ali/'],
     ['UneFibra — Internet por fibra óptica', 'https://konfiozinc.github.io/unefibra/'],
     ['Konfio Sports — Fútbol en vivo gratis', 'https://konfiozinc.github.io/konfio-sports/'],
-    ['Centinela — Nómina Simple COOPEVIAN', 'https://konfiozinc.github.io/nomina_centinela/'],
     ['Postres Snoopy — Postres artesanales con pedido por WhatsApp', 'https://konfiozinc.github.io/postres/'],
     ['PlatoScan — Calorías y macros con una foto (app web instalable)', 'https://konfiozinc.github.io/platoscan/'],
     ['Pangea — Coordinación sin conexión para comunidades aisladas', 'https://konfiozinc.github.io/pangea/'],
