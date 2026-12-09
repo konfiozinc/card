@@ -96,17 +96,18 @@
       "tipo": "cliente"
     },
     {
-      "title": "Mega Express — Demostración de internet",
+      "title": "Mega Express — Tarjeta digital",
       "url": "https://konfiozinc.github.io/mega-express/",
       "img": "assets/img/portafolio/mega-express.jpg",
       "sector": "Servicios · Internet",
       "challenge": "Mega Express ofrece internet por fibra óptica y necesitaba un enlace propio para presentar el plan, sus condiciones y validar cobertura, con contacto directo.",
       "solution": "Publicamos una tarjeta digital con el plan y su precio, las condiciones del servicio (sin estudio de crédito, apto para reportados y para cualquier nacionalidad), validación de cobertura por WhatsApp y un código QR para compartirla.",
       "categorias": [
-        "landing"
+        "tarjetas"
       ],
-      "caseName": "Mega Express · Demostración",
-      "tipo": "cliente"
+      "caseName": "Mega Express · Tarjeta digital",
+      "tipo": "cliente",
+      "reclasificada": "Es la tarjeta digital del cliente, no una landing (SEO Director, 9-dic-2026)"
     },
     {
       "title": "Calixto Acordeón Mágico — Música y espectáculos",
