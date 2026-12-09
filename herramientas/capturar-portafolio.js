@@ -45,7 +45,8 @@ const proyectos = [
   'ali',
   'unefibra',
   'konfio-sports',
-  'nomina_centinela',
+  // Centinela retirado del portafolio el 9-dic-2026 (la ficha y su captura ya no se publican;
+  // el listado vigente de 41 fichas vive en datos/proyectos-corporativa.json).
 ];
 
 const outDir = path.join(__dirname, '..', 'assets', 'img', 'portafolio');

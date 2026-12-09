@@ -20,6 +20,26 @@
     "clientesSatisfechos": 40,
     "añosDeExperiencia": 2
   },
+  "_decisionSectores": {
+    "fecha": "2026-12-09",
+    "aceptado": 13,
+    "criterio": "Unificar los sinónimos que describen el mismo sector: Moda→Comercio, Música→Eventos, Propiedad horizontal→Inmobiliario, Servicios legales→Legal.",
+    "etiquetasBrutas": 17,
+    "equivalencias": {
+      "Comercio": [
+        "Moda"
+      ],
+      "Eventos": [
+        "Música"
+      ],
+      "Inmobiliario": [
+        "Propiedad horizontal"
+      ],
+      "Legal": [
+        "Servicios legales"
+      ]
+    }
+  },
   "_sectoresDetectados": [
     "Belleza",
     "Comercio",

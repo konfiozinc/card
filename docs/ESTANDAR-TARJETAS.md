@@ -132,4 +132,4 @@ Referencia: 2-TARJETAS-PRO/Deicy Buitrago (Pro) o 3-TARJETAS-ELITE/SAMEM (Elite)
 | Start | NP Style Corte y Color | `1-TARJETAS-START` |
 | Pro | Deicy Buitrago | `2-TARJETAS-PRO` |
 | Elite | SAMEM, Tarjeta_Pre | `3-TARJETAS-ELITE` |
-| Premium | Nómina Centinela | `4-TARJETAS-PREMIUM` |
+| Premium | — (el ejemplo que había se retiró del portafolio el 9-dic-2026) | `4-TARJETAS-PREMIUM` |

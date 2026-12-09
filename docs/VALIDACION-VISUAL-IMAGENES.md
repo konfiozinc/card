@@ -36,7 +36,7 @@ registra el dictamen**, sin atribuirse la inspección.
 | 12 | `make-up.jpg` | APROBADA |
 | 13 | `nandy-nails.jpg` | APROBADA |
 | 14 | `nbc-company.jpg` | APROBADA |
-| 15 | `nomina_centinela.jpg` | APROBADA |
+| 15 | — (imagen retirada del portafolio el 9-dic-2026) | — |
 | 16 | `np-style.jpg` | APROBADA |
 | 17 | `nutricion_funcional.jpg` | APROBADA |
 | 18 | `nutricionista.jpg` | APROBADA |
