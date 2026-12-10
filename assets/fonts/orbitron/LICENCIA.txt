@@ -1,0 +1,12 @@
+Orbitron — SIL Open Font License, Version 1.1
+Fuente original: https://fonts.google.com/specimen/Orbitron (repositorio: github.com/google/fonts)
+Descargada el 2026-12-10 y autoalojada en este repositorio
+para no depender de Google Fonts en tiempo de ejecución.
+
+Esta licencia permite usar, estudiar, modificar y redistribuir la fuente gratuitamente,
+incluido su uso comercial y su inclusión en un sitio web propio, siempre que:
+  · no se venda la fuente por separado;
+  · las versiones modificadas no usen los nombres reservados (Reserved Font Name);
+  · el aviso de copyright y esta licencia acompañen a los archivos.
+
+Texto completo de la licencia: https://openfontlicense.org/open-font-license-official-text/

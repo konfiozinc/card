@@ -53,11 +53,13 @@
   --kzr-orange: #A8430A;
   /* Distancia a la que se detiene cada tarjeta al fijarse: deja libre la
      cabecera fija del sitio (68-78 px de alto). */
-  --kz-pila-top: clamp(76px, 9vh, 104px);
-  /* Zona de lectura de cada tarjeta antes de que la siguiente se monte. */
-  --kz-pila-aire: clamp(110px, 22vh, 240px);
+  --kz-pila-top: clamp(80px, 9vh, 104px);
+  /* KZ-FASE-2-BLOQUE-2 · Aire de la pila contenido.
+     Antes 110-240px por tarjeta: siete paneles de 490px ocupaban 4.845px (1.415px de aire).
+     Con 56-96px la pila sigue leyéndose igual y se ahorra más de mil píxeles de scroll. */
+  --kz-pila-aire: clamp(56px, 8vh, 96px);
   max-width: var(--max);
-  margin: 36px auto 0;
+  margin: 24px auto 0;
   /* Aire al final para que la última tarjeta no quede pegada a la sección. */
   padding-bottom: 8px;
 }
@@ -402,8 +404,8 @@
    ganarle por orden a las reglas base de la tarjeta. */
 @media (max-width: 639px) {
   .kz-serv {
-    --kz-pila-top: clamp(70px, 8vh, 84px);
-    --kz-pila-aire: clamp(70px, 15vh, 130px);
+    --kz-pila-top: clamp(72px, 8vh, 84px);
+    --kz-pila-aire: clamp(40px, 6vh, 72px);
     margin-top: 24px;
   }
 

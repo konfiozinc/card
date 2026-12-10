@@ -109,7 +109,12 @@
 }
 
 .kz-carrusel__slide {
-  flex: 0 0 min(84%, 360px);
+  /* KZ-FASE-2-BLOQUE-3 · 1 tarjeta por vista en móvil (con asomo de la siguiente),
+     2 en tablet (760px) y 3 en escritorio (1100px). La navegación del JS avanza de
+     página completa; el ancho de arriba lo elige el Director: min(88%,360px) deja ver
+     un trozo de la tarjeta siguiente sin sacar scroll horizontal al documento
+     (la pista tiene overflow-x: auto, así que el asomo queda dentro). */
+  flex: 0 0 min(88%, 360px);
   scroll-snap-align: start;
   display: flex;
 }

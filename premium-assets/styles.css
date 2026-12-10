@@ -12,7 +12,7 @@
   --max: 1280px;
   --pad: clamp(20px, 5vw, 72px);
   --display: Orbitron, "Arial Black", "Helvetica Neue", Arial, sans-serif;
-  --body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--black); }
@@ -32,7 +32,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .skip-link:focus { transform: none; }
 .noise { position: fixed; z-index: 50; inset: 0; pointer-events: none; opacity: .045; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-.site-header { position: fixed; z-index: 40; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 78px; padding: 0 var(--pad); border-bottom: 1px solid transparent; transition: background .3s,border .3s,backdrop-filter .3s; }
+.site-header { position: fixed; z-index: 40; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 var(--pad); border-bottom: 1px solid transparent; transition: background .3s,border .3s,backdrop-filter .3s; }
+
+/* KZ-FASE-2-BLOQUE-5 · Las anclas aterrizan por debajo de la cabecera fija:
+   72px de cabecera + 16px de aire, así el título de la sección nunca queda tapado. */
+section[id], main [id] { scroll-margin-top: 88px; }
 .site-header.is-scrolled { background: rgb(5 11 20 / .82); border-color: var(--line); backdrop-filter: blur(18px); }
 .brand { display: inline-flex; gap: 10px; align-items: center; color: var(--white); text-decoration: none; font-size: 14px; font-weight: 760; letter-spacing: .13em; }
 .brand svg { width: 28px; fill: var(--white); }
@@ -76,13 +80,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero__rail i { width: 1px; height: 66px; background: linear-gradient(var(--kz-cyan),transparent); }
 .hero__note { position: absolute; top: 25%; right: var(--pad); margin: 0; color: var(--kz-text-muted); font-size: 11px; line-height: 1.6; text-align: right; letter-spacing: .08em; text-transform: uppercase; }
 
-.statement { padding: clamp(100px,16vw,220px) var(--pad); border-top: 1px solid var(--line); background: radial-gradient(circle at 20% 10%,rgb(var(--kz-rgb-cyan) / .08),transparent 31%); }
-.statement__label { margin: 0 0 38px; color: var(--kz-cyan); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+/* KZ-FASE-2-BLOQUE-2 · Aire vertical contenido.
+   Antes: 220px arriba y abajo en «statement» y 170px en cada una de las nueve secciones
+   (3.400px de relleno en una página de 15.205px). Ahora el máximo es 96px. */
+.statement { padding: clamp(56px,7vw,104px) var(--pad); border-top: 1px solid var(--line); background: radial-gradient(circle at 20% 10%,rgb(var(--kz-rgb-cyan) / .08),transparent 31%); }
+.statement__label { margin: 0 0 24px; color: var(--kz-cyan); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
 .statement__text { max-width: 1100px; margin: 0 auto; font-family: var(--display); font-size: clamp(2.3rem,6vw,6rem); line-height: .98; letter-spacing: -.055em; text-transform: uppercase; }
 .statement__text strong { color: var(--kz-cyan); font-weight: inherit; }
 
-.services,.work,.principles,.pricing,.process,.resources,.faq,.contact { padding: clamp(90px,12vw,170px) var(--pad); }
-.section-head { max-width: var(--max); margin: 0 auto 60px; }
+.services,.work,.principles,.pricing,.process,.resources,.faq,.contact { padding: clamp(56px,6vw,96px) var(--pad); }
+.section-head { max-width: var(--max); margin: 0 auto 40px; }
 .section-head--split { display: grid; grid-template-columns: 1.4fr .6fr; gap: 60px; align-items: end; }
 .section-head--split > p { max-width: 400px; margin: 0 0 10px; color: var(--muted); line-height: 1.7; }
 .section-kicker { margin: 0 0 22px; color: var(--kz-cyan); font-size: 11px; letter-spacing: .22em; }
@@ -226,11 +233,23 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .not-found p { color: var(--kz-cyan); letter-spacing: .18em; }
 .not-found h1 { margin: 10px 0 35px; font-family: var(--display); font-size: clamp(3rem,10vw,8rem); letter-spacing: -.07em; text-transform: uppercase; }
 
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1); }
-.reveal.is-visible { opacity: 1; transform: none; }
+/* KZ-FASE-2-BLOQUE-1 · El contenido es visible POR DEFECTO.
+   El estado «oculto» solo existe si el documento lleva la clase `js`, que pone el script
+   del <head>. Esa clase se retira si el observador no llega a arrancar (vigilante de 3 s),
+   así que un fallo de JavaScript ya no deja la página en blanco. */
+.reveal { opacity: 1; transform: none; }
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
 
 @media (max-width: 900px) {
-  .site-header { height: 68px; }
+  /* KZ-FASE-2-BLOQUE-5 · cabecera más baja en móvil, con su ancla correspondiente */
+  .site-header { height: 64px; }
+  section[id], main [id] { scroll-margin-top: 80px; }
   body.menu-open .site-header { background: #050b14; border-bottom-color: var(--line); }
   /* KZ-MOB-001: el botón flotante del chat de ZINC vive en z-index 9995, muy por
      encima de la cabecera (40). Con el menú abierto se dibujaba sobre el panel y
@@ -321,7 +340,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,*::before,*::after { scroll-behavior: auto!important; animation-duration: .01ms!important; animation-iteration-count: 1!important; transition-duration: .01ms!important; }
-  .reveal { opacity: 1; transform: none; }
+  /* con movimiento reducido nada se oculta, ni siquiera con la clase `js` */
+  .reveal, .js .reveal { opacity: 1; transform: none; }
 }
 
 @media print {

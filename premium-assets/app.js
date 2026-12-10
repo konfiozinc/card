@@ -43,9 +43,14 @@
   addEventListener('scroll', setHeader, { passive: true });
   setHeader();
 
+  /* KZ-FASE-2-BLOQUE-1 · Único sistema de revelado de la portada.
+     Al terminar de armarse se marca `window.__kzRevealOk`: el vigilante del <head> usa esa
+     marca para saber que puede mantener el contenido oculto hasta que entre en pantalla.
+     Si algo fallara antes, la marca no existiría y el CSS dejaría todo visible. */
   const reveals = $$('.reveal');
   if (reduceMotion || !('IntersectionObserver' in window)) {
     reveals.forEach(element => element.classList.add('is-visible'));
+    window.__kzRevealOk = true;
   } else {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -56,6 +61,7 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
     reveals.forEach(element => observer.observe(element));
+    window.__kzRevealOk = true;
   }
 
   const canvas = $('#zinc-orbit');

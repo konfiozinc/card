@@ -598,18 +598,12 @@
     $$('.nav-sub').forEach(function (s) { s.classList.remove('kz-sub-abierto'); });
   });
 
-  /* ── 03. REVEAL ON SCROLL ──────────────────────────────────────────── */
-  var revealEls = $$('.reveal');
-  if ('IntersectionObserver' in window) {
-    var revealObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('vis'); revealObs.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { revealObs.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('vis'); });
-  }
+  /* ── 03. REVEAL ON SCROLL ──────────────────────────────────────────────
+     KZ-FASE-2-BLOQUE-1 · RETIRADO. Aquí vivía un segundo observador que añadía la clase
+     `vis`, para la que no existe ninguna regla CSS en las hojas que carga la portada: eran
+     40 observadores trabajando para nada y una clase muerta. El único sistema de revelado
+     de la portada es premium-assets/app.js (clase `is-visible` + marca __kzRevealOk).
+     Se conserva esta nota para que nadie lo reintroduzca. */
 
   /* ── 04. CONTADORES ANIMADOS ───────────────────────────────────────── */
   function animateCounter(el) {
