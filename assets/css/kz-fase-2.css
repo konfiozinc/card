@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   KONFÍO ZINC · assets/css/kz-fase-2.css
+   Corrección estructural y visual de la portada — FASE 2.
+
+   TODO lo que la Fase 2 cambia en estilos vive en esta hoja. El paquete heredado
+   (premium-assets/styles.css) queda EXACTAMENTE como estaba en d4c8ab0.
+
+   Se carga la última del <head>, así que con la misma especificidad gana por orden:
+   aquí solo se sobrescribe la propiedad concreta de cada bloque, nunca la regla completa,
+   y el resto del diseño heredado sigue intacto.
+
+   Bloques:
+     1 · Revelado y degradación sin huecos negros
+     2 · Aire vertical contenido
+     4 · Tipografía (pila de sistema para textos largos; Orbitron va en assets/fonts/)
+     5 · Cabecera y anclas
+   El bloque 3 (carrusel) no aparece aquí: su CSS vive en assets/css/kz-carrusel.css.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── BLOQUE 4 · Tipografía ─────────────────────────────────────────────
+   Los textos largos usan la pila del sistema: más liviano y sin depender de terceros.
+   (Antes se nombraba una «Inter» que nunca se cargaba y se caía igualmente al sistema.) */
+:root {
+  --body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ── BLOQUE 1 · Revelado y degradación ────────────────────────────────
+   El contenido es visible POR DEFECTO. El estado oculto solo existe si el documento
+   lleva la clase `js`, que pone el script del <head>; esa clase se retira si el
+   observador no arranca (vigilante de 3 s), así que un fallo de JavaScript no puede
+   dejar la página en blanco. */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* con movimiento reducido nada se oculta, ni siquiera con la clase `js` */
+  .reveal,
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── BLOQUE 2 · Aire vertical ─────────────────────────────────────────
+   Antes: 220px arriba y abajo en «statement» y 170px en cada una de las nueve
+   secciones (3.400px de relleno en una página de 15.205px). Ahora el máximo es 96px. */
+.statement {
+  padding: clamp(56px, 7vw, 104px) var(--pad);
+}
+
+.statement__label {
+  margin: 0 0 24px;
+}
+
+.services,
+.work,
+.principles,
+.pricing,
+.process,
+.resources,
+.faq,
+.contact {
+  padding: clamp(56px, 6vw, 96px) var(--pad);
+}
+
+.section-head {
+  margin: 0 auto 40px;
+}
+
+/* ── BLOQUE 5 · Cabecera y anclas ─────────────────────────────────────
+   Cabecera 6px más baja y las anclas aterrizan por debajo de ella:
+   72px de cabecera + 16px de aire. */
+.site-header {
+  height: 72px;
+}
+
+section[id],
+main [id] {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    height: 64px;
+  }
+
+  section[id],
+  main [id] {
+    scroll-margin-top: 80px;
+  }
+}
